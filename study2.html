@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style >
+		#buto{
+			background-color: yellow;
+			width: 4%;
+			height: 50px;
+		}
+		#num1{
+			background-color: blue;
+			height: 45px;
+		}
+		#num2{
+			background-color: lightblue;
+			height: 45px;
+		}
+		.div{
+			background-color: red;
+			height: 30px;
+			width: 15%;
+			border: 5px solid blue;
+			 border-radius: 40px;
+		}
+
+	</style>
+</head>
+<body>
+  <input type="number" id="num1"><br>
+   <button id="buto">x</button><br>
+  <input type="number" id="num2">
+    <div class="div">
+  <p id="para">num1 * num2 = result</p>
+  </div>
+  <script>
+  document.getElementById("buto").addEventListener("click", function(){
+ 
+  let num1 = document.getElementById("num1").value; 
+  
+   let num2 = document.getElementById("num2").value
+   
+   let result = num1 * num2
+   
+   document.getElementById("para").innerHTML
+   = `${num1} x ${num2} = ${result}`
+})
+
+  </script>
+</body>
+</html>

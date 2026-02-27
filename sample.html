@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>exercises</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        button:hover{
+        	background: blue;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Simple colcuratory</h2>
+
+    <input type="number" id="num1" placeholder="First number"> <button onclick="add()">Add</button>
+    <input type="number" id="num2" placeholder="Second number">
+
+    <br>
+
+   
+
+    <p id="result"></p>
+
+    <script>
+        function add() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+
+            let sum = num1 + num2;
+
+            document.getElementById("result").innerHTML = sum;
+
+            
+        }
+    </script>
+
+</body>
+</html>
+
+</body>
+</html>

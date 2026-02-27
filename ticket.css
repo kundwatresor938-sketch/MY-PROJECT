@@ -1,0 +1,122 @@
+
+        .hedi {
+            background-color: rgb(23, 173, 222);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .scroll-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scroll 10s linear infinite;
+            font-size: 24px;
+            color: white;
+            margin-left: 100%;
+        }
+
+       
+        
+
+        .ticket {
+            background: #0a3d62;
+            color: white;
+            height: 40px;
+            width: 150px;
+            border: 1px solid black;
+            border-radius: 20px;
+            margin: 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .ticket:hover {
+            background-color: #38bdf8;
+        }
+
+        .ticket-footer {
+            background: #1e293b;
+            color: #f1f5f9;
+            padding: 40px 20px 10px;
+        }
+
+        .ticket-footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .ticket-footer h2,
+        .ticket-footer h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+
+        .ticket-footer p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin: 6px 0;
+        }
+
+        .ticket-footer a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .ticket-footer a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-social a {
+            display: inline-block;
+            margin: 5px 5px 0 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #334155;
+            margin-top: 30px;
+            padding-top: 10px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .a1 {
+            float: right;
+        }
+
+        .nav{
+            height: 100px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .ticke {
+            background-color: rgb(165, 152, 81);
+            color: black;
+            height: 30px;
+            width: 100px;
+            border: 1px solid rgb(169, 36, 102);
+            border-radius: 20px;
+            top: 12px;
+            font-size: 16px;
+            float: right;
+        }
+        .img{
+            text-align: center;
+        }
+        a:hover{
+            color: aqua;
+        }

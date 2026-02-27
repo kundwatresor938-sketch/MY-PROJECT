@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment | BusTicketsRW</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td{
+            padding:12px;
+            text-align:center;
+            border:1px solid #ddd;
+        }
+
+        th{
+            background:#2c3e50;
+            color:white;
+        }
+
+        button{
+            padding:8px 12px;
+            background:#27ae60;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1e8449;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Pending Payments</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Route</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+
+function renderPending(){
+
+    let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
+    const tableBody = document.getElementById("tableBody");
+    tableBody.innerHTML = "";
+
+    tickets.forEach((ticket, index) => {
+
+        if(ticket.status === "Pending"){
+
+            tableBody.innerHTML += `
+            <tr>
+                <td>${ticket.name}</td>
+                <td>${ticket.phone}</td>
+                <td>${ticket.route}</td>
+                <td>${ticket.travelDate}</td>
+                <td>${ticket.amount} RWF</td>
+                <td>
+                    <button onclick="payNow(${index})">Pay Now</button>
+                </td>
+            </tr>
+            `;
+        }
+
+    });
+}
+
+function payNow(index){
+
+    let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
+
+    tickets[index].status = "Paid";
+
+    localStorage.setItem("tickets", JSON.stringify(tickets));
+
+    alert("Payment Successful ✅");
+
+    renderPending();
+}
+
+renderPending();
+
+</script>
+
+</body>
+</html>

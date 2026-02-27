@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Ticket Settings | BusTicketsRW</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+      body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+}
+
+.header {
+    background: #0d6efd;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.box {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.box h3 {
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+
+.switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    width: 45px;
+    height: 22px;
+    background: #ccc;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+}
+
+.slider::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background: #0d6efd;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(23px);
+}
+
+.btn {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 8px;
+    border: none;
+    background: #0d6efd;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.danger {
+    background: #dc3545;
+}
+
+.save {
+    width: 100%;
+    padding: 12px;
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+  </style>
+</head>
+<body>
+
+<header class="header">
+    <h2>Settings</h2>
+    <a href="tt.html" class="back">← Back</a>
+</header>
+
+<div class="container">
+
+    
+    <div class="box">
+        <h3>Booking Preferences</h3>
+
+        <label>
+            Default Route
+            <select>
+                <option>Kigali → Huye</option>
+                <option>Kigali → Musanze</option>
+                <option>Kigali → Rubavu</option>
+                <option>Kigali → Ruhanga</option>
+                <option>Kigali → kigali</option>
+            </select>
+        </label>
+
+        <label>
+            Seat Preference
+            <select>
+                <option>Window Seat</option>
+                <option>Aisle Seat</option>
+                <option>Any Seat</option>
+            </select>
+        </label>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+            Auto Book Last Trip
+        </label>
+    </div>
+
+    
+    <div class="box">
+        <h3>Payment Settings</h3>
+
+        <label>
+            Preferred Payment
+            <select>
+                <option>Mobile Money</option>
+                <option>Airtel Money</option>
+                <option>Card</option>
+            </select>
+        </label>
+
+        <label class="switch">
+            <input type="checkbox">
+            Save Payment Method
+        </label>
+    </div>
+
+    <!-- Notifications -->
+    <div class="box">
+        <h3>Notifications</h3>
+
+        <label class="switch">
+            <input type="checkbox" checked>
+            Trip Reminder
+        </label>
+
+        <label class="switch">
+            <input type="checkbox">
+            Ticket Confirmation SMS
+        </label>
+    </div>
+
+
+    <div class="box">
+        <h3>Account</h3>
+        <button class="btn">View Booking History</button>
+        <button class="btn danger">Log Out</button>
+    </div>
+
+    <button class="save">Save Settings</button>
+</div>
+
+<script>
+    document.querySelector(".save").addEventListener("click", () => {
+    alert("Bus ticket settings saved successfully!");
+});
+
+</script>
+</body>
+</html>

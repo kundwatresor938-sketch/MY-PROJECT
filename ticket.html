@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Tresor Music">
+    <meta property="og:description" content="Listen & download latest music">
+    <meta property="og:image" content="https://yourwebsite.com/images/cover.jpg">
+    <meta property="og:url" content="https://yourwebsite.com">
+    <meta property="og:type" content="website">
+    <title>car</title>
+    <style>
+        body {
+            background-image: url("back.jfif");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+
+        }
+
+        .hedi {
+            background-color: rgb(23, 173, 222);
+            height: 80px;
+
+
+        }
+
+        .ticket {
+            background-color: blue;
+            color: white;
+            height: 30px;
+            width: 10%;
+            border: 1px solid black;
+            border-radius: 20px;
+            margin: 25px;
+        }
+
+        .ticket-footer {
+            background: #1e293b;
+            color: #f1f5f9;
+            padding: 40px 20px 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        .ticket-footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .ticket-footer h2,
+        .ticket-footer h3 {
+            color: #38bdf8;
+        }
+
+        .ticket-footer p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .ticket-footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ticket-footer-links li {
+            margin: 6px 0;
+        }
+
+        .ticket-footer a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .ticket-footer a:hover {
+            color: #38bdf8;
+        }
+
+        .ticket-footer-social a {
+            display: block;
+            margin: 6px 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #334155;
+            margin-top: 30px;
+            padding-top: 10px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="hedi">
+        <marquee>
+            <h1>WELCOME</h1>
+        </marquee>
+    </header>
+
+    <button class="ticket" onclick="ticket()">
+        Buy ticket
+    </button><br><br>
+    <button class="ticket" onclick="ticket()">
+        Booking ticket
+    </button><br><br>
+    <button class="ticket" onclick="ticket()">
+        Available ticket
+    </button>
+
+    <script>
+        function ticket() {
+            const link = document.createElement("a");
+            link.href = "search.html";
+            link.download = "MyFile.pdf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+    <footer class="ticket-footer">
+        <div class="ticket-footer-container">
+            <div class="footer-brand">
+                <h2>BusTicketsRW</h2>
+                <p>Kugura amatike y’imodoka byoroshye, aho uri hose mu rwanda.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="#">Ahabanza</a></li>
+                    <li><a href="#">Amatike</a></li>
+                    <li><a href="#">Ibiciro</a></li>
+                    <li><a href="#">Aho turi</a></li>
+                    <li><a href="#">Twandikire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Twandikire</h3>
+                <p>Email: support@busticketsrw.rw</p>
+                <p>Tel: +250 788 123 456</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="https://facebook.com/izinaryapage" target="_blank"><img src="face.png" height="15px"
+                        width="20px"></a><br>
+                <a href="https://instagram.com/username" target="_blank"><img src="insta.jfif" height="15px"
+                        width="20px"></a><br>
+                <a href="https://twitter.com/username" target="_blank"><img src="x.png" height="15px"
+                        width="20px"></a><br>
+                <a href="https://youtube.com/@channel" target="_blank"><img src="youtube (1).png" height="15px"
+                        width="20px"></a><br>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 BusTicketsRW | Uburenganzira bwose burabitswe</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

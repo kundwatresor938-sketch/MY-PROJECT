@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Ticket - As Student</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: wheat;
+    margin: 0;
+}
+
+
+nav{
+    background: #0a3d62;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+nav h1{
+    margin: 0;
+    font-size: 20px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    background: #2c5364;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+nav a:hover{
+    background: #1e3c4a;
+}
+
+.container{
+    background: white;
+    padding: 25px;
+    width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    margin: 120px auto;
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input, select{
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+    background: #2c5364;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top:5px;
+}
+
+button:hover{
+    background: #203a43;
+}
+
+.result{
+    margin-top: 15px;
+    padding: 10px;
+    background: #f2f2f2;
+    border-radius: 5px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Iyi page ifasha abanyeshuri gusa</h1>
+    <a href="tt.html">Back</a>
+</nav>
+
+<div class="container">
+    <h2>Student Bus Ticket</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="school" placeholder="School Name">
+    
+    <select id="destination">
+        <option value="">Select Destination</option>
+        <option value="Kigali">Kigali</option>
+        <option value="Huye">Huye</option>
+        <option value="Musanze">Musanze</option>
+        <option value="Rubavu">Rubavu</option>
+        <option value="Muhanga">Muhanga</option>
+        <option value="Gicumbi">Gicumbi</option>
+        <option value="Nyaruguru">Nyaruguru</option>
+        <option value="Nyagatare">Nyagatare</option>
+        <option value="Rulindo">Rulindo</option>
+        <option value="Kamonyi">Kamonyi</option>
+        <option value="Rwamagana">Rwamagana</option>
+        <option value="Gatsibo">Gatsibo</option>
+        <option value="Gakenke">Gakenke</option>
+        <option value="Bugesera">Bugesera</option>
+        <option value="Kirehe">Kirehe</option>
+        <option value="Burera">Burera</option>
+        <option value="Karongi">Karongi</option>
+        <option value="Ngororero">Ngororero</option>
+        <option value="Rusizi">Rusizi</option>
+        <option value="Rutsiro">Rutsiro</option>
+        <option value="Nyamasheke">Nyamasheke</option>
+        <option value="Nyabihu">Nyabihu</option>
+        <option value="Gisagara">Gisagara</option>
+        <option value="Nyamagabe">Nyamagabe</option>
+        <option value="Ruhango">Ruhango</option>
+        <option value="Nyanza">Nyanza</option>
+    </select>
+
+    <input type="number" id="amount" placeholder="Amount Paid">
+
+    <button onclick="buyTicket()">Buy Ticket</button>
+    <button onclick="clearTicket()">Clear Ticket</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+
+window.onload = function(){
+    let savedTicket = localStorage.getItem("studentTicket");
+    if(savedTicket){
+        let ticket = JSON.parse(savedTicket);
+        showTicket(ticket);
+    }
+};
+
+function buyTicket(){
+    let name = document.getElementById("name").value;
+    let school = document.getElementById("school").value;
+    let destination = document.getElementById("destination").value;
+    let amount = document.getElementById("amount").value;
+
+    if(name === "" || school === "" || destination === "" || amount === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    if(amount < 2000){
+        alert("Minimum ticket price is 2000 RWF");
+        return;
+    }
+
+    let ticket = {
+        name: name,
+        school: school,
+        destination: destination,
+        amount: amount
+    };
+
+    localStorage.setItem("studentTicket", JSON.stringify(ticket));
+    showTicket(ticket);
+}
+
+function showTicket(ticket){
+    let resultBox = document.getElementById("result");
+    resultBox.style.display = "block";
+    resultBox.innerHTML = `
+        <strong>Ticket Confirmed!</strong><br><br>
+        Name: ${ticket.name} <br>
+        School: ${ticket.school} <br>
+        Destination: ${ticket.destination} <br>
+        Amount Paid: ${ticket.amount} RWF <br><br>
+        Safe Journey 🎫
+    `;
+}
+
+function clearTicket(){
+    localStorage.removeItem("studentTicket");
+    document.getElementById("result").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

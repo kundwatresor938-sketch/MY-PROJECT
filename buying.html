@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buy Ticket | BusTicketsRW</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .card{
+            background:white;
+            width:420px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#2c3e50;
+        }
+
+        label{
+            font-size:14px;
+            font-weight:bold;
+            display:block;
+            margin-top:10px;
+        }
+
+        input, select{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            font-size:14px;
+        }
+
+        .price-box{
+            margin-top:15px;
+            padding:10px;
+            background:#ecf0f1;
+            border-radius:8px;
+            text-align:center;
+            font-weight:bold;
+            color:#27ae60;
+        }
+
+        button{
+            width:100%;
+            margin-top:15px;
+            padding:12px;
+            background:#2c3e50;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1a252f;
+        }
+
+        .success{
+            text-align:center;
+            margin-top:10px;
+            color:green;
+            display:none;
+            font-weight:bold;
+        }
+        .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0d6efd;
+    padding: 15px 30px;
+}
+
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: yellow;
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">BusTicketsRW</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="buy.html">Buy Ticket</a></li>
+        <li><a href="payment.html">Payment</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<div class="card">
+    <h2>Buy Ticket</h2>
+
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter full name">
+
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter phone number">
+
+    <label>Select Route</label>
+    <select id="route" onchange="updatePrice()">
+        <option value="">Choose Route</option>
+        <option value="Kigali - Huye">Kigali - Huye</option>
+        <option value="Kigali - Musanze">Kigali - Musanze</option>
+        <option value="Kigali - Rubavu">Kigali - Rubavu</option>
+    </select>
+
+    <label>Travel Date</label>
+    <input type="date" id="date">
+
+    <div class="price-box">
+        Price: <span id="price">0</span> RWF
+    </div>
+
+    <button onclick="buyTicket()">Pay & Buy</button>
+
+    <div class="success" id="successMsg">
+        ✅ Ticket Purchased Successfully
+    </div>
+</div>
+
+<script>
+
+function updatePrice(){
+    const route = document.getElementById("route").value;
+    let price = 0;
+
+    if(route === "Kigali - Huye") price = 3000;
+    if(route === "Kigali - Musanze") price = 3500;
+    if(route === "Kigali - Rubavu") price = 4000;
+
+    document.getElementById("price").innerText = price;
+}
+
+function buyTicket(){
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const route = document.getElementById("route").value;
+    const date = document.getElementById("date").value;
+    const amount = document.getElementById("price").innerText;
+
+    if(name === "" || phone === "" || route === "" || date === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
+
+    tickets.push({
+        name: name,
+        phone: phone,
+        route: route,
+        travelDate: date,
+        type: "Buy",
+        amount: amount,
+        status: "Paid"
+    });
+
+    localStorage.setItem("tickets", JSON.stringify(tickets));
+
+    document.getElementById("successMsg").style.display = "block";
+
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("route").value = "";
+    document.getElementById("date").value = "";
+    document.getElementById("price").innerText = 0;
+}
+
+</script>
+
+</body>
+</html>

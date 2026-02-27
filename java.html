@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Example</title>
+</head>
+<body>
+
+<input type="text" id="input">
+<p id="para"></p>
+<button id="para">show text</button>
+<p id="par"></p>
+
+<script>
+
+
+document.getElementById('input').addEventListener('change', function(){
+	let value = document.getElementById('input').value;
+	document.getElementById('para').textContent = value;
+})
+</script>
+
+</body>
+</html>

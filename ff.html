@@ -1,0 +1,26 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+</head>
+
+<body id="background">
+    <button id="change">change</button>
+    <button id="back">back</button>
+    <script>
+
+        document.getElementById("change").addEventListener("click",
+            function () {
+                document.getElementById("background").style.backgoundColor = "yellow"
+            })
+
+
+        document.getElementById("back").addEventListener("click", function () {
+            document.getElementById("background").style.backgroundColor = "red"
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <title>Show Password</title>
+</head>
+<body>
+
+  <input type="password" id="password" placeholder="Andika password">
+  <button onclick="togglePassword()">show</button>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById("password");
+
+      if (input.type === "password") {
+        input.type = "text";
+      } else {
+        input.type = "password";
+      }
+    }
+  </script>
+
+</body>
+</html>

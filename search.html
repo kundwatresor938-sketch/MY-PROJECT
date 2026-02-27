@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta property="og:title" content="Tresor Music">
+  <meta property="og:description" content="Listen & download latest music">
+  <meta property="og:image" content="https://yourwebsite.com/images/cover.jpg">
+  <meta property="og:url" content="https://yourwebsite.com">
+  <meta property="og:type" content="website">
+  <title>download music online</title>
+  <style>
+    .social-links a {
+      margin: 30pxpx;
+      text-decoration: none;
+      color: white;
+      background: rgb(182, 156, 207);
+      padding: 10px 15px;
+      border-radius: 6px;
+      justify-content: center;
+    }
+
+    .social-links a:hover {
+      background: #1db954;
+    }
+
+    #searchInput {
+      width: 80%;
+      padding: 12px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 25px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+
+    #songList {
+      list-style: none;
+      padding: 0;
+    }
+
+    #songList li {
+      padding: 10px;
+      background: lightblue;
+      margin: 5px auto;
+      width: 80%;
+      border-radius: 8px;
+    }
+
+    #searchInput {
+      background-color: beige;
+      border: 2px solid yellow;
+    }
+
+    .download-btn {
+      padding: 15px 35px;
+      font-size: 18px;
+      color: white;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .download-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .download-btn:active {
+      transform: scale(0.95);
+    }
+
+    .footer {
+      background-color: rgb(0, 25, 50);
+      height: 250px;
+    }
+  </style>
+</head>
+
+<body>
+  <input type="text" id="searchInput" placeholder=" Search music..." onkeyup="searchMusic()" /> <button id="buto"
+    onclick="randomColor()">background</button>
+
+  <ul id="songList">
+    <li>Love Song</li>
+    <li>Happy Day</li>
+    <li>My Africa</li>
+    <li>Hip Hop Beat</li>
+    <li>Gospel Vibes</li>
+  </ul>
+  <button class="download-btn" onclick="downloadFile()">
+    ⬇ Download File
+  </button>
+  <script>
+    function searchMusic() {
+      let input = document.getElementById("searchInput").value.toLowerCase();
+      let songs = document.querySelectorAll("#songList li");
+
+      songs.forEach(song => {
+        let text = song.textContent.toLowerCase();
+        song.style.display = text.includes(input) ? "block" : "none";
+      });
+    }
+
+  </script>
+  <script>
+    function downloadFile() {
+      const link = document.createElement("a");
+      link.href = "downloadFile";
+      link.download = "MyFile.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    function randomColor() {
+      const colors = ["red", "green", "blue", "yellow", "purple", "orange", "black", "lightblue"];
+      const random = Math.floor(Math.random() * colors.length);
+      document.body.style.backgroundColor = colors[random];
+    }
+  </script>
+  <div class="footer">
+    <footer>
+      <div class="social-links">
+        <a href="https://facebook.com/izinaryapage" target="_blank">Facebook</a>
+        <a href="https://instagram.com/username" target="_blank">Instagram</a>
+        <a href="https://twitter.com/username" target="_blank">X</a>
+        <a href="https://youtube.com/@channel" target="_blank">YouTube</a>
+      </div>
+      <iframe width="10px" height="15px" src="https://www.youtube.com/embed/VIDEO_ID"></iframe>
+    </footer>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | BusTicketsRW</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: gainsboro;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:white;
+}
+
+.box{
+    background: rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:15px;
+    backdrop-filter: blur(10px);
+}
+
+h1{
+    font-size:28px;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    background:white;
+    color:#007bff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#f1f1f1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1> Welcome to BusTicketsRW</h1>
+    <p id="userPhone"></p>
+    <p>Your account has been created successfully.</p>
+    <button onclick="goHome()">Continue</button>
+</div>
+
+<script>
+let phone = localStorage.getItem("currentUser");
+
+if(!phone){
+    window.location.href="signup.html";
+}
+
+document.getElementById("userPhone").innerHTML = 
+    "Registered Phone: " + phone;
+
+function goHome(){
+    window.location.href="tt.html";
+}
+</script>
+
+</body>
+</html>

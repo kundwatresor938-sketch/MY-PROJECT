@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Download Hub</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #1db954;
+}
+
+header input {
+    padding: 10px;
+    width: 60%;
+    margin-top: 10px;
+    border-radius: 20px;
+    border: none;
+}
+
+header button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+.music-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.music-card {
+    background: #1e1e1e;
+    width: 250px;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.music-card:hover {
+    transform: scale(1.05);
+}
+
+.music-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #1db954;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1> Music Downloader </h1>
+    <form id="searchForm">
+        <input type="text" id="search" placeholder="Search music...">
+        <button type="submit">Search</button>
+    </form>
+</header>
+
+<section class="music-container">
+
+    <div class="music-card">
+        <img src="bluce.jpg" alt="Song Cover">
+        <h3>Love Song</h3>
+        <p>Artist One</p>
+        <audio controls>
+            <source src="song1.mp3" type="audio/mpeg">
+        </audio>
+        <a href="song1.mp3" download class="download-btn">Download</a>
+    </div>
+
+    <div class="music-card">
+        <img src="bluce.jpg" alt="Song Cover">
+        <h3>Happy Vibes</h3>
+        <p>Artist Two</p>
+        <audio controls>
+            <source src="song2.mp3" type="audio/mpeg">
+        </audio>
+        <a href="song2.mp3" download class="download-btn">Download</a>
+    </div>
+
+    <div class="music-card">
+        <img src="bluce.jpg" alt="Song Cover">
+        <h3>Dance Floor</h3>
+        <p>Artist Three</p>
+        <audio controls>
+            <source src="song3.mp3" type="audio/mpeg">
+        </audio>
+        <a href="song3.mp3" download class="download-btn">Download</a>
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const searchInput = document.getElementById("search");
+    const searchForm = document.getElementById("searchForm");
+    const musicCards = document.querySelectorAll(".music-card");
+
+    function filterMusic() {
+        const value = searchInput.value.toLowerCase();
+
+        musicCards.forEach(function(card) {
+            const title = card.querySelector("h3").textContent.toLowerCase();
+
+            if (title.includes(value)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+
+    
+    searchInput.addEventListener("input", filterMusic);
+
+    
+    searchForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        filterMusic();
+    });
+
+});
+</script>
+
+</body>
+</html>

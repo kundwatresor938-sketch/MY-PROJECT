@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#007bff,#00c6ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Create Account</h2>
+
+<input type="text" id="phone" placeholder="Phone Number (07XXXXXXXX)" required>
+<input type="password" id="password" placeholder="Password" required>
+
+<button onclick="signup()">Sign Up</button>
+
+<p>Already have account? <a href="tt.html">Login</a></p>
+</div>
+<script>
+function signup(){
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+
+    if(phone === "" || password === ""){
+        alert("Fill all fields");
+        return;
+    }
+
+    let user = {
+        phone: phone,
+        password: password
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("currentUser", phone);
+    window.location.href="welicome.html";
+    
+}
+
+
+</script>
+
+</body>
+</html>
